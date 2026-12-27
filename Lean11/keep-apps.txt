@@ -1,0 +1,14 @@
+# Optional allowlist of apps Lean11 should NOT remove.
+# Put one exact AppX package name per line. Lines starting with # are ignored.
+#
+# Common apps you may want to keep (remove the leading # to keep them):
+# Microsoft.YourPhone               # Phone Link
+# Microsoft.ZuneMusic               # Media Player
+# Microsoft.Todos                   # Microsoft To Do
+# Microsoft.BingWeather             # MSN Weather
+# Microsoft.GamingApp               # Xbox app
+# Microsoft.XboxGamingOverlay       # Xbox Game Bar
+# Microsoft.XboxIdentityProvider    # Xbox Identity Provider
+# Microsoft.MSPaint                 # Paint 3D (not classic Paint)
+# Microsoft.WindowsSoundRecorder    # Sound Recorder
+# MicrosoftCorporationII.QuickAssist

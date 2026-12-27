@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate og-image.svg XML
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('og-image.svg'); print('SVG XML OK')"
+
+      - name: Verify release zip, paths, contents, and SHA-256
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, zipfile
+
+          version = open("Lean11/VERSION").read().strip()
+          zip_path = f"Lean11-{version}.zip"
+          sha_path = f"{zip_path}.sha256"
+
+          assert os.path.isfile(zip_path), f"Missing {zip_path}"
+          assert os.path.isfile(sha_path), f"Missing {sha_path}"
+
+          with zipfile.ZipFile(zip_path) as z:
+              assert z.testzip() is None, "Corrupt zip"
+              names = z.namelist()
+              for n in names:
+                  assert "\\" not in n, f"Backslash path in zip: {n}"
+              expected = sorted(
+                  f"Lean11/{f}" for f in os.listdir("Lean11")
+                  if os.path.isfile(os.path.join("Lean11", f))
+              )
+              assert sorted(names) == expected, f"Zip contents mismatch: {names} != {expected}"
+              for f in os.listdir("Lean11"):
+                  p = os.path.join("Lean11", f)
+                  if os.path.isfile(p):
+                      assert z.read(f"Lean11/{f}") == open(p, "rb").read(), f"Stale zip entry: {f}"
+
+          actual_sha = hashlib.sha256(open(zip_path, "rb").read()).hexdigest()
+          recorded_sha = open(sha_path).read().split()[0]
+          assert actual_sha == recorded_sha, f"SHA mismatch: {actual_sha} != {recorded_sha}"
+
+          for doc in ("Lean11/README.md", "Lean11/EULA.txt", "index.html", "thank-you.html"):
+              text = open(doc, encoding="utf-8").read()
+              assert "support@example.com" not in text, f"Placeholder email found in {doc}"
+          print(f"Verified {zip_path} ({actual_sha})")
+          PY
+
+      - name: Check PowerShell syntax
+        shell: pwsh
+        run: |
+          $errors = $null
+          foreach ($f in Get-ChildItem -Path Lean11 -Filter *.ps1) {
+              $tokens = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+              if ($errors.Count -gt 0) {
+                  $errors | ForEach-Object { Write-Error "$($f.Name): $($_.Message)" }
+                  exit 1
+              }
+              Write-Host "Parsed OK: $($f.Name)"
+          }

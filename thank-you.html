@@ -7,6 +7,7 @@
 <meta name="description" content="Setup note for Lean11: unzip, preview every change, apply, restart. Free for personal use under the PolyForm Noncommercial License.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A1D2E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230A1D2E'/%3E%3Crect x='6' y='5' width='20' height='22' rx='1' fill='%23EFEDE6'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h8' stroke='%2316222D' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='21' r='2.5' fill='%23B3261E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -151,19 +152,19 @@
         <li>
           <div>
             <h2>Unzip it</h2>
-            <p>Extract <code>Lean11-1.0.0.zip</code> anywhere, such as your Desktop. Do not run it from inside the zip. There is no installer.</p>
+            <p>Extract <code>Lean11-1.0.1.zip</code> anywhere, such as your Desktop. Do not run it from inside the zip. There is no installer. Optional: open <code>keep-apps.txt</code> to keep apps like Phone Link or Media Player.</p>
           </div>
         </li>
         <li>
           <div>
             <h2>Preview it</h2>
-            <p>Double-click <code>Preview.cmd</code>. It lists every service, app and setting Lean11 would change, and writes nothing. If something in the list matters to you, you find out here.</p>
+            <p>Double-click <code>Preview.cmd</code> and choose a level (<code>Safe</code>, <code>Balanced</code>, or <code>Aggressive</code>). It lists every service, app and setting Lean11 would change, and writes nothing.</p>
           </div>
         </li>
         <li>
           <div>
             <h2>Apply it</h2>
-            <p>Right-click <code>Run-Lean11.cmd</code> and choose <strong>Run as administrator</strong>. If SmartScreen appears, choose <strong>More info → Run anyway</strong>. It prints what it freed and where the backup went.</p>
+            <p>Right-click <code>Run-Lean11.cmd</code> and choose <strong>Run as administrator</strong>, then pick the same level. If SmartScreen appears, choose <strong>More info → Run anyway</strong>. It prints what it freed and where the backup went.</p>
           </div>
         </li>
         <li>
@@ -176,14 +177,15 @@
 
       <div class="notice">
         <h2>If you do not like the result</h2>
-        <p>Right-click <code>Run-Rollback.cmd</code> and choose <strong>Run as administrator</strong>. It restores services, scheduled tasks and registry values from the newest <code>backup-*</code> folder. Removed Store apps have to be reinstalled from the Microsoft Store; rollback prints the list. Keep the backup folder until you are sure.</p>
+        <p>Right-click <code>Run-Rollback.cmd</code> and choose <strong>Run as administrator</strong>. It restores services (including delayed-start flags), scheduled tasks and registry values from the newest completed <code>backup-*</code> folder. Removed Store apps are listed with <code>winget</code> reinstall commands where available. Keep the backup folder until you are sure.</p>
       </div>
 
       <div class="after">
-        <a class="btn" href="Lean11-1.0.0.zip" download>
+        <a class="btn" href="Lean11-1.0.1.zip" download>
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5m0 0 3-3m-3 3-3-3M2.5 13.5h11"/></svg>
-          Download it again
+          Download it again (v1.0.1 · 21 KB)
         </a>
+        <span class="tip"><a href="Lean11-1.0.1.zip.sha256" download>SHA-256</a> · <a href="https://github.com/iamdeathgod/lean11/tree/main/Lean11">Read source</a></span>
       </div>
     </div>
 
@@ -199,7 +201,7 @@
       </div>
       <div>
         <p><a href="mailto:amityadav160907@gmail.com">amityadav160907@gmail.com</a></p>
-        <p><a href="index.html">Landing page</a> · <a href="index.html#questions">Questions</a></p>
+        <p><a href="index.html">Landing page</a> · <a href="https://github.com/iamdeathgod/lean11/tree/main/Lean11">Source</a> · <a href="index.html#questions">Questions</a></p>
       </div>
     </div>
   </div>

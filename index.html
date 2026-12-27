@@ -12,6 +12,18 @@
 <meta property="og:description" content="A free Windows 11 tune-up you can read before you run it. Every change itemised, every change reversible.">
 <meta property="og:url" content="https://iamdeathgod.github.io/lean11/">
 <meta property="og:image" content="https://iamdeathgod.github.io/lean11/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lean11: Every change, on the record — Service order preview sheet showing Windows 11 Balanced changes marked Not Applied.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lean11: Every change, on the record">
+<meta name="twitter:description" content="A free Windows 11 tune-up you can read before you run it. Every change itemised, every change reversible.">
+<meta name="twitter:image" content="https://iamdeathgod.github.io/lean11/og-image.png">
+<meta name="twitter:image:alt" content="Lean11 Service order preview sheet">
+
+<link rel="canonical" href="https://iamdeathgod.github.io/lean11/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230A1D2E'/%3E%3Crect x='6' y='5' width='20' height='22' rx='1' fill='%23EFEDE6'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h8' stroke='%2316222D' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='21' r='2.5' fill='%23B3261E'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +119,7 @@
   .actions{display:flex;align-items:stretch;gap:12px;margin-top:30px;flex-wrap:wrap}
   .btn{
     display:inline-flex;align-items:center;gap:11px;
-    padding:15px 22px;border-radius:var(--radius);
+    padding:14px 18px;border-radius:var(--radius);
     font-family:var(--font-body);font-weight:600;font-size:15.5px;
     text-decoration:none;border:1px solid transparent;
     transition:transform .18s cubic-bezier(.2,.8,.2,1), background-color .18s ease, border-color .18s ease;
@@ -131,6 +143,14 @@
     .btn-primary .meta{display:none}
     .btn-link{justify-content:center;border-bottom:0;padding:11px 2px}
   }
+  .dl-meta{
+    margin:14px 0 0;font-family:var(--font-record);font-size:11.5px;
+    letter-spacing:.04em;color:var(--on-ink-muted);line-height:1.7;
+    word-break:break-all;
+  }
+  .dl-meta a{color:#7FC4FF;text-decoration:none;border-bottom:1px solid rgba(127,196,255,.45)}
+  .dl-meta a:hover{border-bottom-color:#7FC4FF}
+  .dl-meta code{color:var(--on-ink);font-size:11px}
 
   .spec{display:grid;grid-template-columns:repeat(4,auto);gap:0;margin:0;padding:0}
   .spec-cell{padding:14px 20px 0 0}
@@ -364,13 +384,19 @@
         <p class="lede">Lean11 is a free tune-up for Windows&nbsp;11. It lists <strong>every service, app and setting</strong> it will touch before anything happens, then files the whole job with a one-click undo.</p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="Lean11-1.0.0.zip" download>
+          <a class="btn btn-primary" href="Lean11-1.0.1.zip" download>
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5m0 0 3-3m-3 3-3-3M2.5 13.5h11"/></svg>
             Download the service kit
-            <span class="meta">Free · v1.0.0</span>
+            <span class="meta">v1.0.1 · 21 KB</span>
           </a>
           <a class="btn-link" href="#procedure">Read the procedure <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
+        <p class="dl-meta">
+          <a href="https://github.com/iamdeathgod/lean11/tree/main/Lean11">Read source on GitHub</a> ·
+          <a href="thank-you.html">Setup note</a> ·
+          <a href="Lean11-1.0.1.zip.sha256" download>SHA-256</a><br>
+          <code>53bd1317e1da56f2016a76a7d058ddba3db828d53326eae3794d2dc0dd73c725</code>
+        </p>
 
         <div class="form-head">
           <span>Maintenance record</span>
@@ -473,10 +499,12 @@
             <li><span>services.csv</span><span>Before</span></li>
             <li><span>tasks.csv</span><span>Before</span></li>
             <li><span>appx.csv</span><span>Before</span></li>
+            <li><span>startup.csv</span><span>Before</span></li>
             <li><span>registry.json</span><span>Old values</span></li>
             <li><span>removed-appx.txt</span><span>List</span></li>
             <li><span>report.json</span><span>Result</span></li>
             <li><span>lean11.log</span><span>Full log</span></li>
+            <li><span>_DONE.txt</span><span>Marker</span></li>
           </ul>
           <p class="record-note">One folder per run, named <code>backup-</code> plus the date and time. Nothing leaves your PC.</p>
         </div>
@@ -510,7 +538,7 @@
             <li>Your user account</li>
           </ul>
         </div>
-        <div class="notice-foot">Aggressive level clears the update download cache only. Windows rebuilds it.</div>
+        <div class="notice-foot">Balanced/Aggressive disables OneDrive sync/autostart without deleting files. Aggressive clears the update download cache only.</div>
       </div>
     </div>
   </section>
@@ -523,17 +551,18 @@
         <span class="form-tag">Service schedule</span>
       </div>
 
-      <div class="tablewrap">
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="schedule-caption">
         <table role="table">
-          <caption>Balanced is the default. Preview shows any level before you commit.</caption>
+          <caption id="schedule-caption">Balanced is the default. Preview.cmd lets you inspect any level before you commit.</caption>
           <thead role="rowgroup">
             <tr role="row"><th scope="col" role="columnheader">Work item</th><th scope="col" role="columnheader">Safe</th><th scope="col" role="columnheader">Balanced</th><th scope="col" role="columnheader">Aggressive</th></tr>
           </thead>
           <tbody role="rowgroup">
             <tr role="row"><th scope="row" role="rowheader">Privacy and telemetry settings</th><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
             <tr role="row"><th scope="row" role="rowheader">Disable telemetry and CEIP tasks</th><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Startup, visuals, Storage Sense &amp; OneDrive sync policy</th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
             <tr role="row"><th scope="row" role="rowheader">Disable background services</th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Remove bundled apps</th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Remove bundled apps (uses <code>keep-apps.txt</code>)</th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
             <tr role="row"><th scope="row" role="rowheader">Temp files and recycle bin</th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
             <tr role="row"><th scope="row" role="rowheader">Windows Update download cache</th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
             <tr role="row"><th scope="row" role="rowheader">Remove <code>C:\Windows.old</code></th><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><span class="dash" role="img" aria-label="Not included">–</span></td><td role="cell"><svg class="tick" viewBox="0 0 16 16" role="img" aria-label="Included"><path d="M3 8.4 6.2 11.6 13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
@@ -595,14 +624,20 @@
         </div>
 
         <div class="bill-copy">
-          <p>Lean11 is free because it is source-available, not because it is a cut-down trial. Read the scripts in Notepad before you run them. That is the point of shipping them as plain text.</p>
+          <p>Lean11 is free because it is source-available, not because it is a cut-down trial. Read the scripts on GitHub or in Notepad before you run them. That is the point of shipping them as plain text.</p>
           <p>If it saved you an afternoon of reinstalling Windows, consider sharing it with someone who needs it.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="Lean11-1.0.0.zip" download>
+            <a class="btn btn-primary" href="Lean11-1.0.1.zip" download>
               <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5m0 0 3-3m-3 3-3-3M2.5 13.5h11"/></svg>
               Download the service kit
+              <span class="meta">v1.0.1 · 21 KB</span>
             </a>
+            <a class="btn-link" href="thank-you.html">Setup note <span class="arrow" aria-hidden="true">→</span></a>
           </div>
+          <p class="dl-meta">
+            Verify with <a href="Lean11-1.0.1.zip.sha256" download>Lean11-1.0.1.zip.sha256</a> ·
+            <a href="https://github.com/iamdeathgod/lean11/tree/main/Lean11">Browse source</a>
+          </p>
         </div>
       </div>
     </div>
@@ -627,11 +662,11 @@
         </details>
         <details>
           <summary>Do I need to be technical?</summary>
-          <p>No. Unzip, double-click <code>Preview.cmd</code> to read the list, then right-click <code>Run-Lean11.cmd</code> and choose <em>Run as administrator</em>. Restart when it finishes. If you are technical, read every line of the script first. It ships as plain text.</p>
+          <p>No. Unzip, double-click <code>Preview.cmd</code> to pick a level and read the list, then right-click <code>Run-Lean11.cmd</code> and choose <em>Run as administrator</em>. Restart when it finishes. If you want to keep specific apps (like Phone Link or Media Player), uncomment them in <code>keep-apps.txt</code> first.</p>
         </details>
         <details>
           <summary>SmartScreen warned me. Is this malware?</summary>
-          <p>It is an unsigned PowerShell script, and Windows warns about anything unsigned that changes system settings. That is correct behaviour for a script like this. Choose <strong>More info → Run anyway</strong>, or read the <code>.ps1</code> files in Notepad first. There is no installer and no background service.</p>
+          <p>It is an unsigned PowerShell script, and Windows warns about anything unsigned that changes system settings. That is correct behaviour for a script like this. Choose <strong>More info → Run anyway</strong>, or read the <code>.ps1</code> files in Notepad or on GitHub first. You can also check the download against its published SHA-256 hash.</p>
         </details>
         <details>
           <summary>Which versions of Windows?</summary>
@@ -643,11 +678,11 @@
         </details>
         <details>
           <summary>What if I do not like the result?</summary>
-          <p>Run <code>Run-Rollback.cmd</code> as Administrator. It restores services, scheduled tasks and registry values from the newest backup. Removed Store apps have to be reinstalled from the Microsoft Store; rollback prints the list for you.</p>
+          <p>Run <code>Run-Rollback.cmd</code> as Administrator. It restores services (including delayed-start flags), scheduled tasks and registry values from the newest completed backup. Removed Store apps are listed with <code>winget</code> reinstall commands where available.</p>
         </details>
         <details>
           <summary>Is it open source?</summary>
-          <p>It is <em>source-available</em>. The full source ships with the download and is readable, but the licence (PolyForm Noncommercial 1.0.0) restricts commercial use, so it is not OSI-approved open source. That is deliberate: it keeps the project sustainable without hiding anything from you.</p>
+          <p>It is <em>source-available</em>. The full source is browsable on GitHub and ships with the download as plain text, but the licence (PolyForm Noncommercial 1.0.0) restricts commercial use, so it is not OSI-approved open source. That is deliberate: it keeps the project sustainable without hiding anything from you.</p>
         </details>
       </div>
     </div>
@@ -664,11 +699,11 @@
       </div>
       <div>
         <p><a href="mailto:amityadav160907@gmail.com">amityadav160907@gmail.com</a></p>
-        <p><a href="#questions">Licence</a> · <a href="#untouched">What it leaves alone</a> · <a href="thank-you.html">Setup note</a></p>
+        <p><a href="https://github.com/iamdeathgod/lean11/tree/main/Lean11">Source</a> · <a href="#questions">Licence</a> · <a href="#untouched">What it leaves alone</a> · <a href="thank-you.html">Setup note</a></p>
       </div>
     </div>
     <div class="colophon">
-      <b>Licence.</b> PolyForm Noncommercial 1.0.0: free for personal use; commercial use requires a paid licence. <b>Warranty.</b> Provided as-is. You are responsible for reviewing the Preview output and for keeping backups of your data. <b>Privacy.</b> The script runs locally and sends nothing; this page sets no cookies and loads only its own fonts.
+      <b>Licence.</b> PolyForm Noncommercial 1.0.0: free for personal use; commercial use requires a paid licence. <b>Warranty.</b> Provided as-is. You are responsible for reviewing the Preview output and for keeping backups of your data. <b>Privacy.</b> The script runs locally and sends nothing; this page sets no cookies and loads display fonts from Google Fonts.
     </div>
   </div>
 </footer>

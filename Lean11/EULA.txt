@@ -1,0 +1,60 @@
+LEAN11 - BEFORE YOU RUN IT
+Version 1.0.1
+
+Lean11 is free for personal use under the PolyForm Noncommercial
+License 1.0.0. The full licence is in the file named LICENSE.
+If anything below conflicts with LICENSE, LICENSE controls.
+
+IN PLAIN TERMS
+  You may use, copy, change and share Lean11 for any noncommercial
+  purpose. You may not use it in a business, sell it, or bundle it
+  into a product or service you charge for. That needs a separate
+  commercial licence. If you share Lean11, include this notice and
+  the LICENSE file.
+
+WHAT THE SOFTWARE DOES
+  Lean11 modifies Windows settings, changes Windows service startup
+  types, disables scheduled tasks, removes certain Microsoft Store
+  applications, and deletes temporary files. These actions are
+  intentional and are described in README.md. Preview.cmd lists
+  every change and modifies nothing.
+
+WHAT IT DOES NOT DO
+  It does not touch Windows Update itself, Microsoft Defender, the
+  Microsoft Store, your files or OneDrive contents, drivers, network
+  settings, or your user account. The irreversible cleanup steps are
+  confined to the Aggressive level.
+
+ASSUMPTION OF RISK
+  The Software is provided "AS IS", without warranty of any kind,
+  express or implied, including but not limited to the warranties of
+  merchantability, fitness for a particular purpose and
+  non-infringement. You run the Software at your own risk. You are
+  responsible for reviewing Preview output before applying changes,
+  and for keeping your own backups of important data.
+
+LIMITATION OF LIABILITY
+  To the maximum extent permitted by law, the author shall not be
+  liable for any claim, damages or other liability, whether in an
+  action of contract, tort or otherwise, arising from, out of or in
+  connection with the Software or its use. This includes loss of data,
+  loss of use, loss of profits, and the cost of recovering or
+  reinstalling any software or operating system.
+
+NO AFFILIATION
+  Lean11 is not affiliated with, endorsed by, or sponsored by
+  Microsoft Corporation. Windows is a trademark of Microsoft
+  Corporation.
+
+PRICE AND SUPPORT
+  Lean11 is free. There is nothing to refund. If someone charged you
+  for a copy, you were not buying from the copyright holder.
+  Support is provided on a reasonable-effort basis by email:
+  amityadav160907@gmail.com. Support does not include remote administration
+  of your PC or recovery of a system damaged by changes you made
+  outside of Lean11.
+
+ACCEPTANCE
+  By running the Software you accept the licence in LICENSE and the
+  risk notice above. If you do not accept them, do not run the
+  Software.
