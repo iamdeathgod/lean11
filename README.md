@@ -15,7 +15,7 @@
 
 ## Quick start (Windows 11)
 
-1. Download [`Lean11-1.0.1.zip`](https://github.com/iamdeathgod/lean11/releases/download/v1.0.1/Lean11-1.0.1.zip) and unzip it anywhere.
+1. Download [`Lean11-1.0.1.zip`](Lean11-1.0.1.zip) (or from the [website](https://iamdeathgod.github.io/lean11/)) and unzip it anywhere.
 2. *(Optional)* Open `Lean11/keep-apps.txt` and uncomment apps you want to keep (for example Phone Link or Media Player).
 3. Double-click `Preview.cmd` and pick `Safe`, `Balanced`, or `Aggressive` to review every change without modifying anything.
 4. Right-click `Run-Lean11.cmd` → **Run as administrator**, pick the same level, then restart when done.
